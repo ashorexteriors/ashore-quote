@@ -1,4 +1,644 @@
-<!DOCTYPE html><html><head><title>test</title></head><body><h1>Hello Ashore</h1></body></html><!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashore Exterior Cleaning — Quote Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0d1b2a;--sky:#2e86c1;--foam:#a8d8ea;--sand:#f4f1eb;--white:#fff;--ink:#1a1a1a;--muted:#6b7280;--line:#e2ddd5;--green:#1e8449;--amber:#d97706;--red:#b91c1c}
+body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);padding-bottom:80px}
+header{background:var(--navy);padding:18px 20px 14px;display:flex;align-items:flex-end;gap:10px;position:sticky;top:0;z-index:999;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+header h1{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--foam);letter-spacing:2px;line-height:1}
+header p{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;padding-bottom:2px}
+.wave{height:7px;background:linear-gradient(90deg,var(--sky),var(--foam),var(--sky));background-size:200%;animation:wv 3s ease infinite}
+@keyframes wv{0%,100%{background-position:0%}50%{background-position:100%}}
+.wrap{padding:16px;max-width:600px;margin:0 auto}
+.card{background:var(--white);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;color:var(--sky);margin-bottom:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.row1{margin-bottom:10px}
+label{display:block;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+input,textarea{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:7px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);background:var(--sand);outline:none}
+input:focus,textarea:focus{border-color:var(--sky);background:var(--white)}
+textarea{resize:vertical;min-height:56px}
+.dd-wrap{position:relative;margin-bottom:10px;z-index:10}
+.dd-wrap.open{z-index:500}
+.dd-btn{width:100%;padding:9px 32px 9px 10px;border:1.5px solid var(--line);border-radius:7px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);background:var(--sand);cursor:pointer;text-align:left;position:relative;user-select:none;line-height:1.4}
+.dd-btn::after{content:"&#x25BE;";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+.dd-btn.open{border-color:var(--sky);background:var(--white);border-radius:7px 7px 0 0}
+.dd-list{display:none;position:absolute;top:100%;left:0;right:0;background:var(--white);border:1.5px solid var(--sky);border-top:none;border-radius:0 0 7px 7px;max-height:220px;overflow-y:auto;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.dd-list.open{display:block}
+.dd-opt{padding:9px 10px;font-size:14px;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--line)}
+.dd-opt:last-child{border-bottom:none}
+.dd-opt:hover,.dd-opt.selected{background:#f0f8ff;color:var(--sky)}
+.acc-hd{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:var(--white);border-radius:12px;border:1.5px solid var(--line);margin-bottom:4px;cursor:pointer;user-select:none}
+.acc-hd.open{border-color:var(--sky);border-radius:12px 12px 0 0;border-bottom:none}
+.acc-left{display:flex;align-items:center;gap:10px}
+.acc-icon{font-size:18px}
+.acc-label{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.5px;color:var(--navy)}
+.acc-right{display:flex;align-items:center;gap:8px}
+.acc-sub{font-size:12px;font-weight:600;color:var(--sky)}
+.acc-arrow{font-size:10px;color:var(--muted);transition:transform .2s}
+.acc-hd.open .acc-arrow{transform:rotate(180deg)}
+.acc-body{display:none;background:var(--white);border:1.5px solid var(--sky);border-top:none;border-radius:0 0 12px 12px;padding:14px;margin-bottom:10px}
+.acc-body.open{display:block}
+.svc{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.svc:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.svc-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.svc-title{font-size:13px;font-weight:600;color:var(--navy)}
+.inc-lbl{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500}
+.inc-lbl input[type=checkbox]{width:auto;margin:0}
+.hint{font-size:10px;color:var(--muted);margin-bottom:7px}
+.rate-note{font-size:11px;color:var(--sky);font-weight:600;margin-bottom:7px;min-height:14px}
+.line-amt{font-size:13px;font-weight:700;color:var(--ink);text-align:right;min-height:16px;margin-top:4px}
+.mat-info{background:#f0f8ff;border-left:3px solid var(--sky);border-radius:0 6px 6px 0;padding:8px 10px;font-size:11px;color:#1a4f72;line-height:1.5;margin-bottom:8px;display:none;pointer-events:none}
+.mat-info.show{display:block}
+.cond-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.cond-btn{padding:7px 4px;border-radius:7px;border:1.5px solid var(--line);text-align:center;cursor:pointer;font-size:11px;font-weight:600;background:var(--white);color:var(--muted);line-height:1.3;user-select:none}
+.cond-btn span{display:block;font-weight:400;font-size:10px}
+.cond-btn.on-light{border-color:var(--green);background:#f0faf4;color:var(--green)}
+.cond-btn.on-mod{border-color:var(--amber);background:#fffbeb;color:var(--amber)}
+.cond-btn.on-heavy{border-color:var(--red);background:#fff5f5;color:var(--red)}
+.totals{background:var(--navy);border-radius:12px;padding:18px 16px;color:var(--white);margin-top:4px}
+.tot-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+.tot-lbl{color:rgba(255,255,255,.65)}
+.tot-grand{padding-top:12px!important;border:none!important}
+.tot-grand .tot-lbl,.tot-grand .tot-val{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--foam)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{padding:13px;border-radius:9px;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1.5px;cursor:pointer;border:none;text-align:center;user-select:none}
+.btn-p{background:var(--sky);color:var(--white)}
+.btn-s{background:var(--white);color:var(--navy);border:1.5px solid var(--line)}
+#preview{display:none;background:var(--white);border-radius:12px;padding:22px 18px;margin-top:14px;border:2px solid var(--sky)}
+#preview.show{display:block}
+.pv-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.pv-co{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--navy);letter-spacing:2px}
+.pv-sub{font-size:10px;color:var(--muted)}
+.pv-date{font-size:11px;color:var(--muted);text-align:right}
+.pv-client{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pv-name{font-size:15px;font-weight:600}
+.pv-addr{font-size:11px;color:var(--muted)}
+.pv-sec{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky);padding:8px 0 3px}
+.pv-line{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;border-bottom:1px solid #f0ece4}
+.pv-total{display:flex;justify-content:space-between;padding:10px 0 2px;font-weight:700;font-size:15px;border-top:2px solid var(--navy);margin-top:4px}
+.pv-notes{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+@media print{body{background:white}header,.wave,.wrap>*:not(#preview){display:none!important}#preview{display:block!important;border:none;margin:0;padding:16px}}
+</style>
+</head>
+<body>
+<header><h1>Ashore</h1><p>Exterior Cleaning &#8212; Quote Builder</p></header>
+<div class="wave"></div>
+<div class="wrap">
+
+<div class="card">
+  <div class="card-title">Client Info</div>
+  <div class="row2">
+    <div><label>Client Name</label><input type="text" id="cName" placeholder="e.g. Ron Bunn"></div>
+    <div><label>Date</label><input type="date" id="cDate"></div>
+  </div>
+  <div class="row1"><label>Address</label><input type="text" id="cAddr" placeholder="437 San Nicolas Way, St. Augustine, FL"></div>
+  <div class="row3">
+    <div><label>Base Sq Ft</label><input type="number" id="baseSqft" placeholder="e.g. 2279" oninput="calc()"></div>
+    <div><label>Stories</label>
+      <div class="dd-wrap" id="ddw-stories"><div class="dd-btn" id="ddb-stories" onclick="toggleDD('stories')">1 Story</div><div class="dd-list" id="ddl-stories"><div class="dd-opt selected" data-val="1" onclick="pickDD('stories',this)">1 Story</div><div class="dd-opt" data-val="2" onclick="pickDD('stories',this)">2 Story</div></div></div>
+    </div>
+    <div><label>Ext. Wall</label>
+      <div class="dd-wrap" id="ddw-wallType"><div class="dd-btn" id="ddb-wallType" onclick="toggleDD('wallType')">Select...</div><div class="dd-list" id="ddl-wallType">
+        <div class="dd-opt" data-val="" onclick="pickDD('wallType',this)">Select...</div>
+        <div class="dd-opt" data-val="stucco" onclick="pickDD('wallType',this)">Stucco</div>
+        <div class="dd-opt" data-val="vinyl" onclick="pickDD('wallType',this)">Vinyl Siding</div>
+        <div class="dd-opt" data-val="hardie" onclick="pickDD('wallType',this)">HardieBoard</div>
+        <div class="dd-opt" data-val="wood" onclick="pickDD('wallType',this)">Wood Siding</div>
+        <div class="dd-opt" data-val="brick" onclick="pickDD('wallType',this)">Brick</div>
+        <div class="dd-opt" data-val="eifs" onclick="pickDD('wallType',this)">EIFS / Dryvit</div>
+        <div class="dd-opt" data-val="block" onclick="pickDD('wallType',this)">Concrete Block</div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="acc-hd" id="hd-wash" onclick="toggleAcc('wash')">
+  <div class="acc-left"><span class="acc-icon">&#x1FAA3;</span><span class="acc-label">Washing Services</span></div>
+  <div class="acc-right"><span class="acc-sub" id="sub-wash"></span><span class="acc-arrow">&#9660;</span></div>
+</div>
+<div class="acc-body" id="bd-wash">
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">House Softwash</span><label class="inc-lbl"><input type="checkbox" id="chk-house" onchange="calc()"> Include</label></div>
+    <div class="hint">$0.25-$0.35/sqft - material and condition auto-set rate</div>
+    <div class="row1"><label>Wall Material</label>
+      <div class="dd-wrap" id="ddw-house-mat"><div class="dd-btn" id="ddb-house-mat" onclick="toggleDD('house-mat')">Same as above</div><div class="dd-list" id="ddl-house-mat">
+        <div class="dd-opt selected" data-val="" onclick="pickDD('house-mat',this)">Same as above</div>
+        <div class="dd-opt" data-val="stucco" onclick="pickDD('house-mat',this)">Stucco</div>
+        <div class="dd-opt" data-val="vinyl" onclick="pickDD('house-mat',this)">Vinyl Siding</div>
+        <div class="dd-opt" data-val="hardie" onclick="pickDD('house-mat',this)">HardieBoard</div>
+        <div class="dd-opt" data-val="wood" onclick="pickDD('house-mat',this)">Wood Siding</div>
+        <div class="dd-opt" data-val="brick" onclick="pickDD('house-mat',this)">Brick</div>
+        <div class="dd-opt" data-val="eifs" onclick="pickDD('house-mat',this)">EIFS / Dryvit</div>
+        <div class="dd-opt" data-val="block" onclick="pickDD('house-mat',this)">Concrete Block</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-house"></div>
+    <label>Buildup / Condition</label>
+    <div class="cond-row">
+      <div class="cond-btn" id="cb-house-light" onclick="setCond('house','light')">&#x1F7E2; Light<span>Base rate</span></div>
+      <div class="cond-btn on-mod" id="cb-house-mod" onclick="setCond('house','mod')">&#x1F7E1; Moderate<span>+10%</span></div>
+      <div class="cond-btn" id="cb-house-heavy" onclick="setCond('house','heavy')">&#x1F534; Heavy<span>+20%</span></div>
+    </div>
+    <div class="row2">
+      <div><label>Sq Ft</label><input type="number" id="house-sqft" placeholder="auto from base" oninput="calc()"></div>
+      <div><label>Rate ($/sqft)</label><input type="number" id="house-rate" value="0.30" step="0.01" oninput="calc()"></div>
+    </div>
+    <div class="rate-note" id="rn-house"></div>
+    <div class="line-amt" id="amt-house"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Roof Softwash</span><label class="inc-lbl"><input type="checkbox" id="chk-roof" onchange="calc()"> Include</label></div>
+    <div class="hint">$0.35-$0.55/sqft - use roof sqft not floor sqft</div>
+    <div class="row1"><label>Roof Material</label>
+      <div class="dd-wrap" id="ddw-roof-mat"><div class="dd-btn" id="ddb-roof-mat" onclick="toggleDD('roof-mat')">Select...</div><div class="dd-list" id="ddl-roof-mat">
+        <div class="dd-opt" data-val="" onclick="pickDD('roof-mat',this)">Select...</div>
+        <div class="dd-opt" data-val="shingle" onclick="pickDD('roof-mat',this)">Asphalt / Composite Shingle</div>
+        <div class="dd-opt" data-val="clay" onclick="pickDD('roof-mat',this)">Clay Tile</div>
+        <div class="dd-opt" data-val="conctile" onclick="pickDD('roof-mat',this)">Concrete Tile</div>
+        <div class="dd-opt" data-val="metal" onclick="pickDD('roof-mat',this)">Metal Roof</div>
+        <div class="dd-opt" data-val="flat" onclick="pickDD('roof-mat',this)">Flat / TPO</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-roof"></div>
+    <label>Buildup / Condition</label>
+    <div class="cond-row">
+      <div class="cond-btn" id="cb-roof-light" onclick="setCond('roof','light')">&#x1F7E2; Light<span>Base rate</span></div>
+      <div class="cond-btn on-mod" id="cb-roof-mod" onclick="setCond('roof','mod')">&#x1F7E1; Moderate<span>+10%</span></div>
+      <div class="cond-btn" id="cb-roof-heavy" onclick="setCond('roof','heavy')">&#x1F534; Heavy<span>+20%</span></div>
+    </div>
+    <div class="row2">
+      <div><label>Roof Sq Ft</label><input type="number" id="roof-sqft" placeholder="e.g. 2600" oninput="calc()"></div>
+      <div><label>Rate ($/sqft)</label><input type="number" id="roof-rate" value="0.45" step="0.01" oninput="calc()"></div>
+    </div>
+    <div class="rate-note" id="rn-roof"></div>
+    <div class="line-amt" id="amt-roof"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Concrete / Hardscape</span><label class="inc-lbl"><input type="checkbox" id="chk-concrete" onchange="calc()"> Include</label></div>
+    <div class="hint">$0.20-$0.35/sqft - min $150</div>
+    <div class="row1"><label>Surface Type</label>
+      <div class="dd-wrap" id="ddw-concrete-mat"><div class="dd-btn" id="ddb-concrete-mat" onclick="toggleDD('concrete-mat')">Select...</div><div class="dd-list" id="ddl-concrete-mat">
+        <div class="dd-opt" data-val="" onclick="pickDD('concrete-mat',this)">Select...</div>
+        <div class="dd-opt" data-val="concrete" onclick="pickDD('concrete-mat',this)">Concrete (driveway / walkway)</div>
+        <div class="dd-opt" data-val="paver" onclick="pickDD('concrete-mat',this)">Pavers</div>
+        <div class="dd-opt" data-val="pooldeck" onclick="pickDD('concrete-mat',this)">Pool Deck</div>
+        <div class="dd-opt" data-val="travertine" onclick="pickDD('concrete-mat',this)">Travertine / Natural Stone</div>
+        <div class="dd-opt" data-val="brickpaver" onclick="pickDD('concrete-mat',this)">Brick Pavers</div>
+        <div class="dd-opt" data-val="garage" onclick="pickDD('concrete-mat',this)">Garage Floor (epoxy / bare)</div>
+        <div class="dd-opt" data-val="steps" onclick="pickDD('concrete-mat',this)">Steps / Stairs</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-concrete"></div>
+    <label>Buildup / Condition</label>
+    <div class="cond-row">
+      <div class="cond-btn" id="cb-concrete-light" onclick="setCond('concrete','light')">&#x1F7E2; Light<span>Base rate</span></div>
+      <div class="cond-btn on-mod" id="cb-concrete-mod" onclick="setCond('concrete','mod')">&#x1F7E1; Moderate<span>+10%</span></div>
+      <div class="cond-btn" id="cb-concrete-heavy" onclick="setCond('concrete','heavy')">&#x1F534; Heavy<span>+20%</span></div>
+    </div>
+    <div class="row2">
+      <div><label>Sq Ft</label><input type="number" id="concrete-sqft" placeholder="e.g. 800" oninput="calc()"></div>
+      <div><label>Rate ($/sqft)</label><input type="number" id="concrete-rate" value="0.25" step="0.01" oninput="calc()"></div>
+    </div>
+    <div class="hint" style="margin-top:4px">Paver Sealing Add-On</div>
+    <div class="row2">
+      <div><label>Sealing Sq Ft</label><input type="number" id="seal-sqft" placeholder="if applicable" oninput="calc()"></div>
+      <div><label>Rate ($/sqft)</label><input type="number" id="seal-rate" value="0.75" step="0.05" oninput="calc()"></div>
+    </div>
+    <div class="rate-note" id="rn-concrete"></div>
+    <div class="line-amt" id="amt-concrete"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Gutter Cleaning (Scoop &amp; Flush)</span><label class="inc-lbl"><input type="checkbox" id="chk-gutters" onchange="calc()"> Include</label></div>
+    <div class="hint">$1.25-$1.75/lf - debris removal + downspout flush - min $125</div>
+    <div class="row2">
+      <div><label>Linear Feet</label><input type="number" id="gutter-lf" placeholder="e.g. 160" oninput="gutterCalcRate()"></div>
+      <div><label>Base Rate ($/lf)</label><input type="number" id="gutter-rate" value="1.50" step="0.05" oninput="gutterCalcRate()"></div>
+    </div>
+    <div class="row2">
+      <div><label>Stories</label>
+        <div class="dd-wrap" id="ddw-gutter-stories"><div class="dd-btn" id="ddb-gutter-stories" onclick="toggleDD('gutter-stories')">1 Story</div><div class="dd-list" id="ddl-gutter-stories">
+          <div class="dd-opt selected" data-val="1.0" onclick="pickDD('gutter-stories',this)">1 Story</div>
+          <div class="dd-opt" data-val="1.25" onclick="pickDD('gutter-stories',this)">2 Story (+25%)</div>
+          <div class="dd-opt" data-val="1.50" onclick="pickDD('gutter-stories',this)">3+ Story (+50%)</div>
+        </div></div>
+      </div>
+      <div><label>Condition</label>
+        <div class="dd-wrap" id="ddw-gutter-cond"><div class="dd-btn" id="ddb-gutter-cond" onclick="toggleDD('gutter-cond')">Moderate buildup</div><div class="dd-list" id="ddl-gutter-cond">
+          <div class="dd-opt" data-val="1.0" onclick="pickDD('gutter-cond',this)">Light / Clear</div>
+          <div class="dd-opt selected" data-val="1.15" onclick="pickDD('gutter-cond',this)">Moderate buildup</div>
+          <div class="dd-opt" data-val="1.35" onclick="pickDD('gutter-cond',this)">Heavy / Compacted</div>
+          <div class="dd-opt" data-val="1.50" onclick="pickDD('gutter-cond',this)">Severely clogged / Nest</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="rate-note" id="rn-gutters"></div>
+    <div class="line-amt" id="amt-gutters"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Window Cleaning</span><label class="inc-lbl"><input type="checkbox" id="chk-windows" onchange="calc()"> Include</label></div>
+    <div class="hint">$8 ext only - $16 ext+int - $22 full service (tracks, sills &amp; screens)</div>
+    <div class="row2">
+      <div><label># of Windows</label><input type="number" id="win-count" placeholder="e.g. 18" oninput="calc()"></div>
+      <div><label>Service Level</label>
+        <div class="dd-wrap" id="ddw-win-level"><div class="dd-btn" id="ddb-win-level" onclick="toggleDD('win-level')">Exterior Only - $8/ea</div><div class="dd-list" id="ddl-win-level">
+          <div class="dd-opt selected" data-val="8" onclick="pickDD('win-level',this)">Exterior Only - $8/ea</div>
+          <div class="dd-opt" data-val="16" onclick="pickDD('win-level',this)">Ext + Int - $16/ea</div>
+          <div class="dd-opt" data-val="22" onclick="pickDD('win-level',this)">Full Service (tracks, sills &amp; screens) - $22/ea</div>
+        </div></div>
+      </div>
+    </div>
+    <div class="line-amt" id="amt-windows"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Skylight Cleaning</span><label class="inc-lbl"><input type="checkbox" id="chk-skylights" onchange="calc()"> Include</label></div>
+    <div class="hint">Base $35/skylight - access, size &amp; service auto-adjust rate</div>
+    <div class="row1"><label># of Skylights</label><input type="number" id="sky-count" placeholder="e.g. 3" oninput="skyCalcRate()"></div>
+    <div class="row1"><label>Skylight Size</label>
+      <div class="dd-wrap" id="ddw-sky-size"><div class="dd-btn" id="ddb-sky-size" onclick="toggleDD('sky-size')">Standard - up to 24x48</div><div class="dd-list" id="ddl-sky-size">
+        <div class="dd-opt" data-val="0.75" onclick="pickDD('sky-size',this)">Small - up to 24x24 (solatube / small fixed)</div>
+        <div class="dd-opt selected" data-val="1.0" onclick="pickDD('sky-size',this)">Standard - up to 24x48 (most residential)</div>
+        <div class="dd-opt" data-val="1.35" onclick="pickDD('sky-size',this)">Large - up to 48x48 (double / wide unit)</div>
+        <div class="dd-opt" data-val="1.75" onclick="pickDD('sky-size',this)">XL - 48+ or custom / pyramid</div>
+      </div></div>
+    </div>
+    <div class="row1"><label>Access / Pitch</label>
+      <div class="dd-wrap" id="ddw-sky-access"><div class="dd-btn" id="ddb-sky-access" onclick="toggleDD('sky-access')">Easy - Low pitch ($35/ea)</div><div class="dd-list" id="ddl-sky-access">
+        <div class="dd-opt selected" data-val="35" onclick="pickDD('sky-access',this)">Easy - Low pitch, accessible ($35/ea)</div>
+        <div class="dd-opt" data-val="45" onclick="pickDD('sky-access',this)">Moderate - Standard pitch ($45/ea)</div>
+        <div class="dd-opt" data-val="60" onclick="pickDD('sky-access',this)">Hard - Steep roof or high ($60/ea)</div>
+      </div></div>
+    </div>
+    <div class="row1"><label>Service</label>
+      <div class="dd-wrap" id="ddw-sky-service"><div class="dd-btn" id="ddb-sky-service" onclick="toggleDD('sky-service')">Exterior Only</div><div class="dd-list" id="ddl-sky-service">
+        <div class="dd-opt selected" data-val="1.0" onclick="pickDD('sky-service',this)">Exterior Only</div>
+        <div class="dd-opt" data-val="1.4" onclick="pickDD('sky-service',this)">Exterior + Interior (+40%)</div>
+      </div></div>
+    </div>
+    <div class="rate-note" id="rn-sky"></div>
+    <div class="line-amt" id="amt-skylights"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Solar Panel Cleaning</span><label class="inc-lbl"><input type="checkbox" id="chk-solar" onchange="calc()"> Include</label></div>
+    <div class="hint">Base $12/panel - soft brush + deionized water ONLY - NEVER pressure wash</div>
+    <div class="row1"><label># of Panels</label><input type="number" id="solar-count" placeholder="e.g. 22" oninput="solarCalcRate()"></div>
+    <div class="row1"><label>Panel Size</label>
+      <div class="dd-wrap" id="ddw-solar-size"><div class="dd-btn" id="ddb-solar-size" onclick="toggleDD('solar-size')">Standard - ~65x39 (most residential)</div><div class="dd-list" id="ddl-solar-size">
+        <div class="dd-opt" data-val="0.85" onclick="pickDD('solar-size',this)">Small - 60x32 or under (older / compact)</div>
+        <div class="dd-opt selected" data-val="1.0" onclick="pickDD('solar-size',this)">Standard - ~65x39 (most residential)</div>
+        <div class="dd-opt" data-val="1.2" onclick="pickDD('solar-size',this)">Large - 72x40+ (high-output / commercial grade)</div>
+      </div></div>
+    </div>
+    <div class="row1"><label>Access / Pitch</label>
+      <div class="dd-wrap" id="ddw-solar-access"><div class="dd-btn" id="ddb-solar-access" onclick="toggleDD('solar-access')">Easy - 1 story, low pitch ($12/panel)</div><div class="dd-list" id="ddl-solar-access">
+        <div class="dd-opt selected" data-val="12" onclick="pickDD('solar-access',this)">Easy - 1 story, low pitch ($12/panel)</div>
+        <div class="dd-opt" data-val="14" onclick="pickDD('solar-access',this)">Moderate - 1 story, standard pitch ($14/panel)</div>
+        <div class="dd-opt" data-val="16" onclick="pickDD('solar-access',this)">Hard - 2 story or steep ($16/panel)</div>
+        <div class="dd-opt" data-val="18" onclick="pickDD('solar-access',this)">Very Hard - 2 story steep / complex ($18/panel)</div>
+      </div></div>
+    </div>
+    <div class="row1"><label>Buildup</label>
+      <div class="dd-wrap" id="ddw-solar-cond"><div class="dd-btn" id="ddb-solar-cond" onclick="toggleDD('solar-cond')">Light (routine)</div><div class="dd-list" id="ddl-solar-cond">
+        <div class="dd-opt selected" data-val="1.0" onclick="pickDD('solar-cond',this)">Light (routine)</div>
+        <div class="dd-opt" data-val="1.15" onclick="pickDD('solar-cond',this)">Moderate (pollen / coastal film) +15%</div>
+        <div class="dd-opt" data-val="1.30" onclick="pickDD('solar-cond',this)">Heavy (bird droppings / mineral deposits) +30%</div>
+      </div></div>
+    </div>
+    <div class="rate-note" id="rn-solar"></div>
+    <div class="line-amt" id="amt-solar"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Screen Enclosure Softwash</span><label class="inc-lbl"><input type="checkbox" id="chk-enclosure" onchange="calc()"> Include</label></div>
+    <div class="hint">$200-$400 base - condition multiplier adjusts total</div>
+    <div class="row1"><label>Enclosure Size</label>
+      <div class="dd-wrap" id="ddw-encl-size"><div class="dd-btn" id="ddb-encl-size" onclick="toggleDD('encl-size')">Select...</div><div class="dd-list" id="ddl-encl-size">
+        <div class="dd-opt" data-val="" onclick="pickDD('encl-size',this)">Select...</div>
+        <div class="dd-opt" data-val="200" onclick="pickDD('encl-size',this)">Small (basic screen room)</div>
+        <div class="dd-opt" data-val="275" onclick="pickDD('encl-size',this)">Medium (standard pool cage)</div>
+        <div class="dd-opt" data-val="350" onclick="pickDD('encl-size',this)">Large (oversized / multi-section)</div>
+        <div class="dd-opt" data-val="custom" onclick="pickDD('encl-size',this)">Custom</div>
+      </div></div>
+    </div>
+    <div class="row1" id="encl-custom-row" style="display:none"><label>Custom Flat Rate ($)</label><input type="number" id="encl-flat" value="275" oninput="calc()"></div>
+    <div class="row1"><label>Condition</label>
+      <div class="dd-wrap" id="ddw-encl-cond"><div class="dd-btn" id="ddb-encl-cond" onclick="toggleDD('encl-cond')">Light algae / oxidation</div><div class="dd-list" id="ddl-encl-cond">
+        <div class="dd-opt selected" data-val="1.0" onclick="pickDD('encl-cond',this)">Light algae / oxidation</div>
+        <div class="dd-opt" data-val="1.2" onclick="pickDD('encl-cond',this)">Moderate buildup</div>
+        <div class="dd-opt" data-val="1.4" onclick="pickDD('encl-cond',this)">Heavy / Green / Oxidized frame</div>
+      </div></div>
+    </div>
+    <div class="line-amt" id="amt-enclosure"></div>
+  </div>
+
+</div>
+
+<div class="acc-hd" id="hd-paint" onclick="toggleAcc('paint')">
+  <div class="acc-left"><span class="acc-icon">&#x1F3A8;</span><span class="acc-label">Painting Services</span></div>
+  <div class="acc-right"><span class="acc-sub" id="sub-paint"></span><span class="acc-arrow">&#9660;</span></div>
+</div>
+<div class="acc-body" id="bd-paint">
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Exterior Repaint</span><label class="inc-lbl"><input type="checkbox" id="chk-extpaint" onchange="calc()"> Include</label></div>
+    <div class="hint">$3.50-$5.00/sqft paintable - single story: base x1.35</div>
+    <div class="row1"><label>Surface Condition</label>
+      <div class="dd-wrap" id="ddw-ext-condition"><div class="dd-btn" id="ddb-ext-condition" onclick="toggleDD('ext-condition')">Select...</div><div class="dd-list" id="ddl-ext-condition">
+        <div class="dd-opt" data-val="" onclick="pickDD('ext-condition',this)">Select...</div>
+        <div class="dd-opt" data-val="prev" onclick="pickDD('ext-condition',this)">Previously painted, good condition</div>
+        <div class="dd-opt" data-val="chalking" onclick="pickDD('ext-condition',this)">Chalking / fading (needs primer)</div>
+        <div class="dd-opt" data-val="peeling" onclick="pickDD('ext-condition',this)">Peeling / flaking</div>
+        <div class="dd-opt" data-val="cracking" onclick="pickDD('ext-condition',this)">Cracking stucco (minor)</div>
+        <div class="dd-opt" data-val="bare" onclick="pickDD('ext-condition',this)">Bare / new stucco</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-extcond"></div>
+    <div class="row1" id="repair-row" style="display:none"><label>Stucco Repair Add-On ($)</label><input type="number" id="stucco-repair" placeholder="quote on-site" oninput="calc()"></div>
+    <div class="row2">
+      <div><label>Paintable Sq Ft</label><input type="number" id="ext-sqft" placeholder="auto-calc" oninput="calc()"></div>
+      <div><label>Rate ($/sqft)</label><input type="number" id="ext-rate" value="4.00" step="0.25" oninput="calc()"></div>
+    </div>
+    <div class="line-amt" id="amt-extpaint"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Soffits / Fascia / Trim</span><label class="inc-lbl"><input type="checkbox" id="chk-trim" onchange="calc()"> Include</label></div>
+    <div class="hint">$2.50-$4.00/linear ft</div>
+    <div class="row1"><label>Material</label>
+      <div class="dd-wrap" id="ddw-trim-mat"><div class="dd-btn" id="ddb-trim-mat" onclick="toggleDD('trim-mat')">Select...</div><div class="dd-list" id="ddl-trim-mat">
+        <div class="dd-opt" data-val="" onclick="pickDD('trim-mat',this)">Select...</div>
+        <div class="dd-opt" data-val="wood" onclick="pickDD('trim-mat',this)">Wood</div>
+        <div class="dd-opt" data-val="aluminum" onclick="pickDD('trim-mat',this)">Aluminum / Metal</div>
+        <div class="dd-opt" data-val="vinyl" onclick="pickDD('trim-mat',this)">Vinyl / PVC</div>
+        <div class="dd-opt" data-val="hardboard" onclick="pickDD('trim-mat',this)">Hardboard / Composite</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-trim"></div>
+    <div class="row2">
+      <div><label>Linear Feet</label><input type="number" id="trim-lf" placeholder="e.g. 250" oninput="calc()"></div>
+      <div><label>Rate ($/lf)</label><input type="number" id="trim-rate" value="3.00" step="0.25" oninput="calc()"></div>
+    </div>
+    <div class="line-amt" id="amt-trim"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Interior Walls</span><label class="inc-lbl"><input type="checkbox" id="chk-intwalls" onchange="calc()"> Include</label></div>
+    <div class="hint">$2.50-$4.00/sqft</div>
+    <div class="row1"><label>Wall Material</label>
+      <div class="dd-wrap" id="ddw-int-mat"><div class="dd-btn" id="ddb-int-mat" onclick="toggleDD('int-mat')">Select...</div><div class="dd-list" id="ddl-int-mat">
+        <div class="dd-opt" data-val="" onclick="pickDD('int-mat',this)">Select...</div>
+        <div class="dd-opt" data-val="drywall" onclick="pickDD('int-mat',this)">Drywall / Sheetrock</div>
+        <div class="dd-opt" data-val="plaster" onclick="pickDD('int-mat',this)">Plaster</div>
+        <div class="dd-opt" data-val="brick" onclick="pickDD('int-mat',this)">Brick / Masonry</div>
+        <div class="dd-opt" data-val="cmu" onclick="pickDD('int-mat',this)">Concrete Block (CMU)</div>
+        <div class="dd-opt" data-val="plywood" onclick="pickDD('int-mat',this)">Plywood / OSB</div>
+        <div class="dd-opt" data-val="paneling" onclick="pickDD('int-mat',this)">Wood Paneling / Shiplap</div>
+        <div class="dd-opt" data-val="cement" onclick="pickDD('int-mat',this)">Cement Board</div>
+        <div class="dd-opt" data-val="stucco" onclick="pickDD('int-mat',this)">Interior Stucco / Venetian</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-intpaint"></div>
+    <label>Condition</label>
+    <div class="cond-row">
+      <div class="cond-btn" id="cb-intpaint-light" onclick="setCond('intpaint','light')">&#x1F7E2; Light<span>Base rate</span></div>
+      <div class="cond-btn on-mod" id="cb-intpaint-mod" onclick="setCond('intpaint','mod')">&#x1F7E1; Moderate<span>+10%</span></div>
+      <div class="cond-btn" id="cb-intpaint-heavy" onclick="setCond('intpaint','heavy')">&#x1F534; Heavy<span>+20%</span></div>
+    </div>
+    <div class="row2">
+      <div><label>Sq Ft</label><input type="number" id="int-sqft" placeholder="auto from base" oninput="calc()"></div>
+      <div><label>Rate ($/sqft)</label><input type="number" id="int-rate" value="3.00" step="0.25" oninput="calc()"></div>
+    </div>
+    <div class="rate-note" id="rn-intpaint"></div>
+    <div class="line-amt" id="amt-intwalls"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Ceilings</span><label class="inc-lbl"><input type="checkbox" id="chk-ceilings" onchange="calc()"> Include</label></div>
+    <div class="hint">$1.50-$2.75/sqft - type auto-sets rate</div>
+    <div class="row1"><label>Ceiling Type</label>
+      <div class="dd-wrap" id="ddw-ceil-type"><div class="dd-btn" id="ddb-ceil-type" onclick="toggleDD('ceil-type')">Select...</div><div class="dd-list" id="ddl-ceil-type">
+        <div class="dd-opt" data-val="" onclick="pickDD('ceil-type',this)">Select...</div>
+        <div class="dd-opt" data-val="flat" onclick="pickDD('ceil-type',this)">Flat / Standard</div>
+        <div class="dd-opt" data-val="textured" onclick="pickDD('ceil-type',this)">Textured (knockdown / orange peel)</div>
+        <div class="dd-opt" data-val="vaulted" onclick="pickDD('ceil-type',this)">Vaulted / Cathedral</div>
+        <div class="dd-opt" data-val="coffered" onclick="pickDD('ceil-type',this)">Coffered / Tray</div>
+        <div class="dd-opt" data-val="beadboard" onclick="pickDD('ceil-type',this)">Beadboard / Tongue &amp; Groove</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-ceilings"></div>
+    <div class="row2">
+      <div><label>Sq Ft</label><input type="number" id="ceil-sqft" placeholder="auto from base" oninput="calc()"></div>
+      <div><label>Rate ($/sqft)</label><input type="number" id="ceil-rate" value="1.75" step="0.25" oninput="calc()"></div>
+    </div>
+    <div class="line-amt" id="amt-ceilings"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Interior Trim &amp; Baseboards</span><label class="inc-lbl"><input type="checkbox" id="chk-inttrim" onchange="calc()"> Include</label></div>
+    <div class="hint">$1.50-$3.00/lf - detail work, cutting in</div>
+    <div class="row1"><label>Material</label>
+      <div class="dd-wrap" id="ddw-inttrim-mat"><div class="dd-btn" id="ddb-inttrim-mat" onclick="toggleDD('inttrim-mat')">Select...</div><div class="dd-list" id="ddl-inttrim-mat">
+        <div class="dd-opt" data-val="" onclick="pickDD('inttrim-mat',this)">Select...</div>
+        <div class="dd-opt" data-val="mdf" onclick="pickDD('inttrim-mat',this)">MDF (most common)</div>
+        <div class="dd-opt" data-val="wood" onclick="pickDD('inttrim-mat',this)">Wood (pine, oak, poplar)</div>
+        <div class="dd-opt" data-val="pvc" onclick="pickDD('inttrim-mat',this)">PVC / Vinyl trim</div>
+        <div class="dd-opt" data-val="composite" onclick="pickDD('inttrim-mat',this)">Composite / Finger-joint</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-inttrim"></div>
+    <div class="row2">
+      <div><label>Linear Feet</label><input type="number" id="inttrim-lf" placeholder="e.g. 300" oninput="calc()"></div>
+      <div><label>Rate ($/lf)</label><input type="number" id="inttrim-rate" value="2.00" step="0.25" oninput="calc()"></div>
+    </div>
+    <div class="line-amt" id="amt-inttrim"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Interior Doors</span><label class="inc-lbl"><input type="checkbox" id="chk-intdoors" onchange="calc()"> Include</label></div>
+    <div class="hint">$45-$90/door - both sides - type auto-sets rate</div>
+    <div class="row1"><label>Door Type</label>
+      <div class="dd-wrap" id="ddw-door-type"><div class="dd-btn" id="ddb-door-type" onclick="toggleDD('door-type')">Select...</div><div class="dd-list" id="ddl-door-type">
+        <div class="dd-opt" data-val="" onclick="pickDD('door-type',this)">Select...</div>
+        <div class="dd-opt" data-val="slab" onclick="pickDD('door-type',this)">Slab / Flat</div>
+        <div class="dd-opt" data-val="panel" onclick="pickDD('door-type',this)">Panel (2, 4, or 6 panel)</div>
+        <div class="dd-opt" data-val="french" onclick="pickDD('door-type',this)">French / Glass Panel</div>
+        <div class="dd-opt" data-val="bifold" onclick="pickDD('door-type',this)">Bi-fold / Closet</div>
+        <div class="dd-opt" data-val="barn" onclick="pickDD('door-type',this)">Barn Door</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-intdoors"></div>
+    <div class="row1"><label>Door Casings / Frames</label>
+      <div class="dd-wrap" id="ddw-door-casings"><div class="dd-btn" id="ddb-door-casings" onclick="toggleDD('door-casings')">Not included</div><div class="dd-list" id="ddl-door-casings">
+        <div class="dd-opt selected" data-val="0" onclick="pickDD('door-casings',this)">Not included</div>
+        <div class="dd-opt" data-val="12" onclick="pickDD('door-casings',this)">Include casings - add $12/door</div>
+        <div class="dd-opt" data-val="18" onclick="pickDD('door-casings',this)">Include casings (detailed profile) - add $18/door</div>
+      </div></div>
+    </div>
+    <div class="row2">
+      <div><label># of Doors</label><input type="number" id="door-count" placeholder="e.g. 8" oninput="calc()"></div>
+      <div><label>Rate ($/door)</label><input type="number" id="door-rate" value="60" step="5" oninput="calc()"></div>
+    </div>
+    <div class="line-amt" id="amt-intdoors"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Crown Molding</span><label class="inc-lbl"><input type="checkbox" id="chk-crown" onchange="calc()"> Include</label></div>
+    <div class="hint">$2.00-$4.00/lf - profile complexity auto-sets rate</div>
+    <div class="row1"><label>Profile Complexity</label>
+      <div class="dd-wrap" id="ddw-crown-type"><div class="dd-btn" id="ddb-crown-type" onclick="toggleDD('crown-type')">Select...</div><div class="dd-list" id="ddl-crown-type">
+        <div class="dd-opt" data-val="" onclick="pickDD('crown-type',this)">Select...</div>
+        <div class="dd-opt" data-val="simple" onclick="pickDD('crown-type',this)">Simple (single piece, standard)</div>
+        <div class="dd-opt" data-val="built-up" onclick="pickDD('crown-type',this)">Built-up (stacked / layered)</div>
+        <div class="dd-opt" data-val="intricate" onclick="pickDD('crown-type',this)">Intricate / Ornate profile</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-crown"></div>
+    <div class="row2">
+      <div><label>Linear Feet</label><input type="number" id="crown-lf" placeholder="e.g. 180" oninput="calc()"></div>
+      <div><label>Rate ($/lf)</label><input type="number" id="crown-rate" value="3.00" step="0.25" oninput="calc()"></div>
+    </div>
+    <div class="line-amt" id="amt-crown"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Chair Rail &amp; Wainscoting</span><label class="inc-lbl"><input type="checkbox" id="chk-wainscot" onchange="calc()"> Include</label></div>
+    <div class="hint">$2.00-$3.50/lf - style auto-sets rate</div>
+    <div class="row1"><label>Style</label>
+      <div class="dd-wrap" id="ddw-wainscot-type"><div class="dd-btn" id="ddb-wainscot-type" onclick="toggleDD('wainscot-type')">Select...</div><div class="dd-list" id="ddl-wainscot-type">
+        <div class="dd-opt" data-val="" onclick="pickDD('wainscot-type',this)">Select...</div>
+        <div class="dd-opt" data-val="rail" onclick="pickDD('wainscot-type',this)">Chair Rail only</div>
+        <div class="dd-opt" data-val="beadboard" onclick="pickDD('wainscot-type',this)">Beadboard panels</div>
+        <div class="dd-opt" data-val="raised" onclick="pickDD('wainscot-type',this)">Raised panel wainscoting</div>
+        <div class="dd-opt" data-val="flat" onclick="pickDD('wainscot-type',this)">Flat panel / board &amp; batten</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-wainscot"></div>
+    <div class="row2">
+      <div><label>Linear Feet</label><input type="number" id="wainscot-lf" placeholder="e.g. 120" oninput="calc()"></div>
+      <div><label>Rate ($/lf)</label><input type="number" id="wainscot-rate" value="2.50" step="0.25" oninput="calc()"></div>
+    </div>
+    <div class="line-amt" id="amt-wainscot"></div>
+  </div>
+
+  <div class="svc">
+    <div class="svc-hd"><span class="svc-title">Cabinet Painting</span><label class="inc-lbl"><input type="checkbox" id="chk-cabinets" onchange="calc()"> Include</label></div>
+    <div class="hint">$85-$110/door - 2 drawers = 1 door</div>
+    <div class="row1"><label>Finish Method</label>
+      <div class="dd-wrap" id="ddw-cab-finish"><div class="dd-btn" id="ddb-cab-finish" onclick="toggleDD('cab-finish')">Select...</div><div class="dd-list" id="ddl-cab-finish">
+        <div class="dd-opt" data-val="" onclick="pickDD('cab-finish',this)">Select...</div>
+        <div class="dd-opt" data-val="brush" onclick="pickDD('cab-finish',this)">Brush &amp; Roll</div>
+        <div class="dd-opt" data-val="spray" onclick="pickDD('cab-finish',this)">Spray (HVLP / Airless)</div>
+      </div></div>
+    </div>
+    <div class="mat-info" id="info-cabfinish"></div>
+    <div class="row1"><label>Box Interiors</label>
+      <div class="dd-wrap" id="ddw-cab-boxes"><div class="dd-btn" id="ddb-cab-boxes" onclick="toggleDD('cab-boxes')">Not included</div><div class="dd-list" id="ddl-cab-boxes">
+        <div class="dd-opt selected" data-val="0" onclick="pickDD('cab-boxes',this)">Not included</div>
+        <div class="dd-opt" data-val="0.5" onclick="pickDD('cab-boxes',this)">Include box interiors - add 50% per door</div>
+      </div></div>
+    </div>
+    <div class="row2">
+      <div><label>Door Count</label><input type="number" id="cab-doors" placeholder="e.g. 20" oninput="calc()"></div>
+      <div><label>Rate ($/door)</label><input type="number" id="cab-rate" value="95" step="5" oninput="calc()"></div>
+    </div>
+    <div class="line-amt" id="amt-cabinets"></div>
+  </div>
+
+</div>
+
+<div class="totals">
+  <div class="tot-row"><span class="tot-lbl">Washing Subtotal</span><span id="tot-wash">$0</span></div>
+  <div class="tot-row"><span class="tot-lbl">Painting Subtotal</span><span id="tot-paint">$0</span></div>
+  <div class="tot-row tot-grand"><span class="tot-lbl">Total Quote</span><span class="tot-val" id="tot-grand">$0</span></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <div class="card-title">Notes / Scope</div>
+  <textarea id="notes" placeholder="Stucco cracking on south wall, pool enclosure included..."></textarea>
+</div>
+
+<div class="btns">
+  <button class="btn btn-s" onclick="resetAll()">&#x21BA; Reset</button>
+  <button class="btn btn-p" onclick="showPreview()">Preview Quote &#9654;</button>
+</div>
+
+<div id="preview">
+  <div class="pv-hd">
+    <div><div class="pv-co">Ashore Exterior Cleaning</div><div class="pv-sub">St. Augustine, FL &#8226; Licensed &amp; Insured</div></div>
+    <div class="pv-date" id="pv-date"></div>
+  </div>
+  <div class="pv-client"><div class="pv-name" id="pv-name"></div><div class="pv-addr" id="pv-addr"></div></div>
+  <div id="pv-lines"></div>
+  <div class="pv-total"><span>Total</span><span id="pv-total"></span></div>
+  <div class="pv-notes" id="pv-notes"></div>
+  <div style="margin-top:14px"><button class="btn btn-p" onclick="openPrint()" style="width:100%">Print / Save PDF &#x2197;</button></div>
+</div>
+
+</div>
+<script>
+var ddVals={'stories':'1','wallType':'','house-mat':'','roof-mat':'','concrete-mat':'','gutter-cond':'1.15','gutter-stories':'1.0','win-level':'8','sky-size':'1.0','sky-access':'35','sky-service':'1.0','solar-size':'1.0','solar-access':'12','solar-cond':'1.0','encl-size':'','encl-cond':'1.0','ext-condition':'','trim-mat':'','int-mat':'','ceil-type':'','inttrim-mat':'','door-type':'','door-casings':'0','crown-type':'','wainscot-type':'','cab-finish':'','cab-boxes':'0'};
+var cond={house:'mod',roof:'mod',concrete:'mod',intpaint:'mod'};
+var COND_MULT={light:1.0,mod:1.10,heavy:1.20};
+function n(id){return document.getElementById(id)}
+function fmtD(v){return '$'+Math.round(v).toLocaleString()}
+function nv(id){var v=parseFloat(n(id).value);return isNaN(v)?0:v}
+function isOn(id){return n(id).checked}
+function dv(k){return ddVals[k]||''}
+function toggleDD(key){var wrap=n('ddw-'+key),btn=n('ddb-'+key),list=n('ddl-'+key);var isOpen=wrap.classList.contains('open');document.querySelectorAll('.dd-wrap.open').forEach(function(w){w.classList.remove('open');w.querySelector('.dd-btn').classList.remove('open');w.querySelector('.dd-list').classList.remove('open')});if(!isOpen){wrap.classList.add('open');btn.classList.add('open');list.classList.add('open')}}
+function pickDD(key,el){ddVals[key]=el.getAttribute('data-val');var btn=n('ddb-'+key),list=n('ddl-'+key),wrap=n('ddw-'+key);btn.textContent=el.textContent;btn.classList.remove('open');list.classList.remove('open');wrap.classList.remove('open');list.querySelectorAll('.dd-opt').forEach(function(o){o.classList.remove('selected')});el.classList.add('selected');if(key==='wallType')wallTypeChanged();else if(key==='house-mat')matChanged('house');else if(key==='roof-mat')matChanged('roof');else if(key==='concrete-mat')matChanged('concrete');else if(key==='int-mat')intMatChanged();else if(key==='ext-condition')extCondChanged();else if(key==='trim-mat')trimMatChanged();else if(key==='inttrim-mat')inttrimMatChanged();else if(key==='ceil-type')ceilTypeChanged();else if(key==='door-type')doorTypeChanged();else if(key==='crown-type')crownTypeChanged();else if(key==='wainscot-type')wainscotTypeChanged();else if(key==='cab-finish')cabFinishChanged();else if(key==='encl-size')enclSizeChanged();else if(key==='sky-size'||key==='sky-access'||key==='sky-service')skyCalcRate();else if(key==='solar-size'||key==='solar-access'||key==='solar-cond')solarCalcRate();else if(key==='gutter-cond'||key==='gutter-stories')gutterCalcRate();else calc()}
+document.addEventListener('click',function(e){if(!e.target.closest('.dd-wrap')){document.querySelectorAll('.dd-wrap.open').forEach(function(w){w.classList.remove('open');w.querySelector('.dd-btn').classList.remove('open');w.querySelector('.dd-list').classList.remove('open')})}});
+var WALL={stucco:{rate:0.32,label:"Stucco",info:"<strong>Medium.</strong> Porous texture holds algae and mildew. Good soak time with SH, low pressure. Very common in FL."},vinyl:{rate:0.27,label:"Vinyl Siding",info:"<strong>Easy.</strong> Smooth, non-porous, cleans fast. Low pressure, standard mix. Watch for loose panels."},hardie:{rate:0.28,label:"HardieBoard",info:"<strong>Easy-medium.</strong> Fiber cement, durable. Similar to vinyl but slightly more texture. Avoid high pressure at seams."},wood:{rate:0.33,label:"Wood Siding",info:"<strong>Hard. Charge accordingly.</strong> Softwash only - pressure raises grain. Careful SH dilution. Older homes may have loose or rotted boards."},brick:{rate:0.30,label:"Brick",info:"<strong>Medium.</strong> Porous mortar traps dirt and efflorescence. Good dwell time. Careful with pressure around old mortar joints."},eifs:{rate:0.35,label:"EIFS / Dryvit",info:"<strong>Hard. Premium rate required.</strong> Extremely vulnerable to water intrusion. Softwash only, very low pressure. Inspect for cracks first. High liability."},block:{rate:0.28,label:"Concrete Block",info:"<strong>Medium.</strong> Common in FL. Absorbs SH well. Heavier calcium and efflorescence typical. May need second pass for white staining."}};
+var ROOF={shingle:{rate:0.42,label:"Asphalt/Composite Shingle",info:"<strong>Medium.</strong> NEVER pressure wash - strips granules, voids warranty. Softwash only. Black streaks are Gloeocapsa Magma algae."},clay:{rate:0.52,label:"Clay Tile",info:"<strong>Hard. Premium rate.</strong> Clay cracks under foot traffic and pressure. Walk on battens only. High-value homes, high exposure."},conctile:{rate:0.48,label:"Concrete Tile",info:"<strong>Medium-hard.</strong> More durable than clay but still fragile. Heavy algae and lichen common. Walk on battens, not tile face."},metal:{rate:0.38,label:"Metal Roof",info:"<strong>Easy-medium.</strong> Very durable. Low pressure or softwash. Note any rust around fasteners but do not warranty against it."},flat:{rate:0.40,label:"Flat / TPO",info:"<strong>Medium.</strong> Low-pressure rinse only. Avoid harsh chemicals on TPO - can degrade the membrane. Check for standing water."}};
+var CONCRETE={concrete:{rate:0.25,label:"Concrete",info:"<strong>Easy.</strong> Surface cleaner makes quick work of driveways and walkways. Oil stains need degreaser pre-treat - charge more if heavy."},paver:{rate:0.30,label:"Pavers",info:"<strong>Medium.</strong> Lower pressure to avoid dislodging joint sand. Polymeric sand? Careful - pressure washes it out. Great upsell for sealing after."},pooldeck:{rate:0.28,label:"Pool Deck",info:"<strong>Medium difficulty.</strong> Typically concrete or cool-deck coating. Medium pressure fine on bare concrete. Watch for painted or coated surfaces - pressure can chip or lift the coating. Easy upsell bundle with screen enclosure."},travertine:{rate:0.33,label:"Travertine / Natural Stone",info:"<strong>Hard. Premium rate.</strong> pH-neutral cleaner only. Never bleach or acid - permanent etching. High-value, high liability."},brickpaver:{rate:0.30,label:"Brick Pavers",info:"<strong>Medium.</strong> Watch for efflorescence (white salt deposits) - treat before cleaning or it looks worse after."},garage:{rate:0.28,label:"Garage Floor",info:"<strong>Medium.</strong> Epoxy-coated floors need lower pressure and milder chemical - high pressure can lift the coating. Check for oil stains."},steps:{rate:0.32,label:"Steps / Stairs",info:"<strong>Medium.</strong> Edges, risers, and nosing add time vs. flat surfaces. Tight corners need hand detailing."}};
+var INTERIOR={drywall:{rate:2.75,label:"Drywall / Sheetrock",info:"<strong>Easy.</strong> Most common. Patches well, takes paint evenly. Check for water stains, nail pops, or texture differences before quoting."},plaster:{rate:3.25,label:"Plaster",info:"<strong>Medium-hard.</strong> Older homes, brittle surface. Cracks need patching. Absorbs more product. Slower work."},brick:{rate:3.50,label:"Brick / Masonry",info:"<strong>Hard. Premium rate.</strong> Masonry primer first, then 2 finish coats minimum. Always quote material cost separately or factor in."},cmu:{rate:3.25,label:"Concrete Block (CMU)",info:"<strong>Hard.</strong> Very porous - needs block filler or masonry primer. Common in FL commercial and older residential."},plywood:{rate:3.00,label:"Plywood / OSB",info:"<strong>Medium.</strong> Needs sealing/priming first or paint soaks in unevenly. OSB is rougher and harder to finish cleanly."},paneling:{rate:3.00,label:"Wood Paneling / Shiplap",info:"<strong>Medium.</strong> Grooves add time - cut in carefully or use a roller with enough nap. Prime first if going light over dark."},cement:{rate:3.00,label:"Cement Board",info:"<strong>Medium.</strong> Typically in wet areas. Use moisture-resistant paint. Confirm client wants it painted vs. tiled."},stucco:{rate:3.25,label:"Interior Stucco / Venetian",info:"<strong>Medium-hard.</strong> Textured surface takes more product and time. Venetian plaster is specialty work - confirm scope before quoting."}};
+var CEILING_TYPES={flat:{rate:1.75,info:"<strong>Easy.</strong> Standard flat ceiling, roller-friendly. Quick work if no obstacles."},textured:{rate:2.00,info:"<strong>Medium.</strong> Knockdown/orange peel - harder even coverage, more product needed."},vaulted:{rate:2.25,info:"<strong>Hard.</strong> Height and angle slow everything down. Ladder time adds up fast. Charge accordingly."},coffered:{rate:2.75,info:"<strong>Hard. Detail-heavy.</strong> Lots of corners, edges, shadow lines. Ashley will earn every square foot."},beadboard:{rate:2.25,info:"<strong>Medium-hard.</strong> Grooves require careful rollering and cutting in. Common in porches, laundry rooms, bathrooms."}};
+var DOOR_TYPES={slab:{rate:50,info:"<strong>Easy.</strong> Flat surface, rolls fast. Both sides plus edges."},panel:{rate:65,info:"<strong>Medium.</strong> All those recessed panels need careful cut-in. 6-panel doors take noticeably longer than slabs."},french:{rate:80,info:"<strong>Hard.</strong> Glass panes mean lots of careful cutting in or masking. Time-consuming. Premium rate justified."},bifold:{rate:45,info:"<strong>Easy-medium.</strong> Smaller surface but awkward. Usually closet doors - two panels per opening."},barn:{rate:70,info:"<strong>Medium.</strong> Large flat surface but client will scrutinize the finish. Do not rush it."}};
+var CROWN_TYPES={"simple":{rate:2.75,info:"<strong>Standard.</strong> Single-piece profile. Cut in carefully at ceiling and wall lines. Goes fairly quick once rolling."},"built-up":{rate:3.50,info:"<strong>Medium-hard.</strong> Stacked layers mean multiple cut-in passes. More masking, more drying time between coats."},"intricate":{rate:4.00,info:"<strong>Hard. Premium rate.</strong> Ornate details require brush work and patience. Ashley territory. Do not undercharge this."}};
+var WAINSCOT_TYPES={rail:{rate:2.00,info:"<strong>Easy.</strong> Just the horizontal rail - cut in above and below. Fast linear footage."},beadboard:{rate:2.50,info:"<strong>Medium.</strong> Grooved panels below the rail. Same technique as ceiling beadboard - use the right nap roller."},raised:{rate:3.25,info:"<strong>Hard. Detail work.</strong> Raised panels mean brush cutting every profile. Slow and precise. Ashley should own this rate."},flat:{rate:2.25,info:"<strong>Easy-medium.</strong> Flat panels or board and batten. Cleaner than raised but still requires precise cut-in at every board edge."}};
+var EXT_CONDITIONS={prev:{rate:4.00,info:"<strong>Standard rate.</strong> Previously painted, intact surface. 2 coats, standard prep. Cleanest job to quote."},chalking:{rate:4.25,info:"<strong>Needs primer.</strong> Chalking/fading means the binder is breaking down. Oil-based or bonding primer required before topcoats."},peeling:{rate:4.75,info:"<strong>Significant prep.</strong> All peeling must be scraped and sanded before priming. Labor-intensive. Quote higher and set client expectations."},cracking:{rate:4.50,info:"<strong>Crack repair needed.</strong> Minor hairline cracks can be filled with elastomeric caulk or patching compound. Use the repair add-on line for significant work."},bare:{rate:4.50,info:"<strong>New/bare stucco.</strong> Must fully cure before painting (28+ days if new pour). Masonry primer required. Porous surface drinks product."}};
+var TRIM_MATS={wood:{rate:3.25,info:"<strong>Standard-hard.</strong> Wood absorbs paint well but requires solid primer. Knots need shellac-based primer to prevent bleed-through."},aluminum:{rate:3.00,info:"<strong>Medium.</strong> Needs etching primer or adhesion primer before topcoat - paint will not bond to bare aluminum."},vinyl:{rate:2.75,info:"<strong>Easy-medium.</strong> Use vinyl-safe paint only. Surface prep is key - light scuff and clean."},hardboard:{rate:3.00,info:"<strong>Medium.</strong> Composite/hardboard soaks primer unevenly. Seal properly first. Check for water damage at bottom edges."}};
+var INTTRIM_MATS={mdf:{rate:2.00,info:"<strong>Most common.</strong> MDF soaks primer on cut edges - always seal edges or use a high-build primer."},wood:{rate:2.25,info:"<strong>Medium.</strong> Pine, oak, or poplar. Knots in pine bleed through without shellac primer."},pvc:{rate:1.75,info:"<strong>Easy.</strong> PVC/vinyl trim is non-porous. Use 100% acrylic paint. Light scuff for adhesion."},composite:{rate:2.00,info:"<strong>Medium.</strong> Finger-joint or composite trim is primed at the factory but seams/cut ends need sealing."}};
+function getMatData(svc){if(svc==='house')return WALL;if(svc==='roof')return ROOF;if(svc==='intpaint')return INTERIOR;return CONCRETE}
+function getMatKey(svc){if(svc==='intpaint')return dv('int-mat');if(svc==='house')return dv('house-mat')||dv('wallType');return dv(svc+'-mat')}
+function refreshMat(svc){var key=getMatKey(svc);var data=getMatData(svc);var infoEl=n('info-'+svc);var rnEl=n('rn-'+svc);var rateId=svc==='intpaint'?'int-rate':svc+'-rate';var rateEl=n(rateId);var condLevel=cond[svc]||'mod';var mult=COND_MULT[condLevel]||1.0;var cL={light:'Light',mod:'Moderate',heavy:'Heavy'};if(!key||!data[key]){if(rateEl){var cur=parseFloat(rateEl.getAttribute('data-base')||rateEl.value)||0;if(!rateEl.getAttribute('data-base'))rateEl.setAttribute('data-base',cur);var adj=Math.round(cur*mult*100)/100;rateEl.value=adj;if(rnEl)rnEl.textContent=cL[condLevel]+' buildup - $'+adj+'/sqft'}return}var m=data[key];var newRate=Math.round(m.rate*mult*100)/100;rateEl.value=newRate;rateEl.setAttribute('data-base',m.rate);if(rnEl)rnEl.textContent=m.label+' - '+cL[condLevel]+' - $'+newRate+'/sqft';if(infoEl){infoEl.innerHTML=m.info;infoEl.className='mat-info show'}}
+function setCond(svc,level){cond[svc]=level;['light','mod','heavy'].forEach(function(l){var el=n('cb-'+svc+'-'+l);if(!el)return;el.className='cond-btn';if(l===level)el.classList.add(l==='light'?'on-light':l==='mod'?'on-mod':'on-heavy')});refreshMat(svc);calc()}
+function matChanged(svc){refreshMat(svc);calc()}
+function intMatChanged(){refreshMat('intpaint');calc()}
+function wallTypeChanged(){if(!dv('house-mat'))refreshMat('house');calc()}
+function ceilTypeChanged(){var key=dv('ceil-type'),el=n('info-ceilings');if(!key||!CEILING_TYPES[key]){el.className='mat-info';return}n('ceil-rate').value=CEILING_TYPES[key].rate;el.innerHTML=CEILING_TYPES[key].info;el.className='mat-info show';calc()}
+function doorTypeChanged(){var key=dv('door-type'),el=n('info-intdoors');if(!key||!DOOR_TYPES[key]){el.className='mat-info';return}n('door-rate').value=DOOR_TYPES[key].rate;el.innerHTML=DOOR_TYPES[key].info;el.className='mat-info show';calc()}
+function crownTypeChanged(){var key=dv('crown-type'),el=n('info-crown');if(!key||!CROWN_TYPES[key]){el.className='mat-info';return}n('crown-rate').value=CROWN_TYPES[key].rate;el.innerHTML=CROWN_TYPES[key].info;el.className='mat-info show';calc()}
+function wainscotTypeChanged(){var key=dv('wainscot-type'),el=n('info-wainscot');if(!key||!WAINSCOT_TYPES[key]){el.className='mat-info';return}n('wainscot-rate').value=WAINSCOT_TYPES[key].rate;el.innerHTML=WAINSCOT_TYPES[key].info;el.className='mat-info show';calc()}
+function extCondChanged(){var key=dv('ext-condition'),el=n('info-extcond');if(!key||!EXT_CONDITIONS[key]){el.className='mat-info';n('repair-row').style.display='none';return}n('ext-rate').value=EXT_CONDITIONS[key].rate;el.innerHTML=EXT_CONDITIONS[key].info;el.className='mat-info show';n('repair-row').style.display=(key==='cracking'||key==='peeling')?'block':'none';calc()}
+function trimMatChanged(){var key=dv('trim-mat'),el=n('info-trim');if(!key||!TRIM_MATS[key]){el.className='mat-info';return}n('trim-rate').value=TRIM_MATS[key].rate;el.innerHTML=TRIM_MATS[key].info;el.className='mat-info show';calc()}
+function inttrimMatChanged(){var key=dv('inttrim-mat'),el=n('info-inttrim');if(!key||!INTTRIM_MATS[key]){el.className='mat-info';return}n('inttrim-rate').value=INTTRIM_MATS[key].rate;el.innerHTML=INTTRIM_MATS[key].info;el.className='mat-info show';calc()}
+function cabFinishChanged(){var key=dv('cab-finish'),el=n('info-cabfinish');var info={brush:"<strong>Brush and Roll.</strong> Solid finish, less setup time. Use a fine foam roller for doors to minimize stipple. No masking overspray.",spray:"<strong>Spray (HVLP/Airless).</strong> Smoothest factory finish. Significant prep time - every surface masked, hardware removed, cabinet boxes protected. Factor in prep: 1-2 extra hours minimum."};if(!key){el.className='mat-info';return}el.innerHTML=info[key];el.className='mat-info show';calc()}
+function enclSizeChanged(){var val=dv('encl-size');if(val==='custom'){n('encl-custom-row').style.display='block'}else{n('encl-custom-row').style.display='none';if(val)n('encl-flat').value=val}calc()}
+function gutterCalcRate(){var base=parseFloat(n('gutter-rate').value)||1.50;var cMult=parseFloat(dv('gutter-cond'))||1.0;var sMult=parseFloat(dv('gutter-stories'))||1.0;var eff=Math.round(base*cMult*sMult*100)/100;n('rn-gutters').textContent='Effective rate: $'+eff+'/lf';calc()}
+function skyCalcRate(){var base=parseFloat(dv('sky-access'))||35;var svc=parseFloat(dv('sky-service'))||1.0;var size=parseFloat(dv('sky-size'))||1.0;var rate=Math.round(base*svc*size);n('rn-sky').textContent='Effective rate: $'+rate+'/skylight';calc()}
+function solarCalcRate(){var base=parseFloat(dv('solar-access'))||12;var cnd=parseFloat(dv('solar-cond'))||1.0;var size=parseFloat(dv('solar-size'))||1.0;var rate=Math.round(base*cnd*size);n('rn-solar').textContent='Effective rate: $'+rate+'/panel';calc()}
+function toggleAcc(key){var hd=n('hd-'+key),bd=n('bd-'+key);if(hd.classList.contains('open')){hd.classList.remove('open');bd.classList.remove('open')}else{hd.classList.add('open');bd.classList.add('open')}}
+function calc(){var base=nv('baseSqft');var stories=parseInt(dv('stories'))||1;var stMult=stories===2?1.8:1.35;if(base){if(!n('house-sqft').value)n('house-sqft').placeholder=Math.round(base);if(!n('ext-sqft').value)n('ext-sqft').placeholder=Math.round(base*stMult);if(!n('int-sqft').value)n('int-sqft').placeholder=Math.round(base);if(!n('ceil-sqft').value)n('ceil-sqft').placeholder=Math.round(base)}var W=0,P=0;var hSqft=nv('house-sqft')||base;var hAmt=isOn('chk-house')?hSqft*nv('house-rate'):0;n('amt-house').textContent=isOn('chk-house')&&hAmt?fmtD(hAmt):'';W+=hAmt;var rAmt=isOn('chk-roof')?nv('roof-sqft')*nv('roof-rate'):0;n('amt-roof').textContent=isOn('chk-roof')&&rAmt?fmtD(rAmt):'';W+=rAmt;var cAmt=isOn('chk-concrete')?nv('concrete-sqft')*nv('concrete-rate'):0;if(isOn('chk-concrete')&&cAmt>0&&cAmt<150)cAmt=150;var sealAmt=nv('seal-sqft')*nv('seal-rate');var concTotal=cAmt+sealAmt;n('amt-concrete').textContent=isOn('chk-concrete')&&concTotal?fmtD(concTotal):'';W+=isOn('chk-concrete')?concTotal:0;var gBase=parseFloat(n('gutter-rate').value)||1.50;var gCMult=parseFloat(dv('gutter-cond'))||1.0;var gSMult=parseFloat(dv('gutter-stories'))||1.0;var gEff=gBase*gCMult*gSMult;var gAmt=isOn('chk-gutters')?Math.max(125,Math.round(nv('gutter-lf')*gEff)):0;n('amt-gutters').textContent=isOn('chk-gutters')&&gAmt?fmtD(gAmt):'';W+=gAmt;var wRate=parseFloat(dv('win-level'))||0;var wAmt=isOn('chk-windows')?nv('win-count')*wRate:0;n('amt-windows').textContent=isOn('chk-windows')&&wAmt?fmtD(wAmt):'';W+=wAmt;var skyBase=parseFloat(dv('sky-access'))||35;var skySvc=parseFloat(dv('sky-service'))||1.0;var skySize=parseFloat(dv('sky-size'))||1.0;var skyRate=Math.round(skyBase*skySvc*skySize);var skyAmt=isOn('chk-skylights')?nv('sky-count')*skyRate:0;n('amt-skylights').textContent=isOn('chk-skylights')&&skyAmt?fmtD(skyAmt):'';W+=skyAmt;var solBase=parseFloat(dv('solar-access'))||12;var solCnd=parseFloat(dv('solar-cond'))||1.0;var solSize=parseFloat(dv('solar-size'))||1.0;var solRate=Math.round(solBase*solCnd*solSize);var solAmt=isOn('chk-solar')?nv('solar-count')*solRate:0;n('amt-solar').textContent=isOn('chk-solar')&&solAmt?fmtD(solAmt):'';W+=solAmt;var enclBase=nv('encl-flat');var enclCond=parseFloat(dv('encl-cond'))||1.0;var enclAmt=isOn('chk-enclosure')?Math.round(enclBase*enclCond):0;n('amt-enclosure').textContent=isOn('chk-enclosure')&&enclAmt?fmtD(enclAmt):'';W+=enclAmt;var extSqft=nv('ext-sqft')||Math.round(base*stMult);var extBase=isOn('chk-extpaint')?extSqft*nv('ext-rate'):0;var repAmt=isOn('chk-extpaint')?nv('stucco-repair'):0;var extAmt=extBase+repAmt;n('amt-extpaint').textContent=isOn('chk-extpaint')&&extAmt?fmtD(extAmt):'';P+=extAmt;var tAmt=isOn('chk-trim')?nv('trim-lf')*nv('trim-rate'):0;n('amt-trim').textContent=isOn('chk-trim')&&tAmt?fmtD(tAmt):'';P+=tAmt;var iSqft=nv('int-sqft')||base;var iWAmt=isOn('chk-intwalls')?iSqft*nv('int-rate'):0;n('amt-intwalls').textContent=isOn('chk-intwalls')&&iWAmt?fmtD(iWAmt):'';P+=iWAmt;var ceilSqft=nv('ceil-sqft')||base;var ceilAmt=isOn('chk-ceilings')?ceilSqft*nv('ceil-rate'):0;n('amt-ceilings').textContent=isOn('chk-ceilings')&&ceilAmt?fmtD(ceilAmt):'';P+=ceilAmt;var itAmt=isOn('chk-inttrim')?nv('inttrim-lf')*nv('inttrim-rate'):0;n('amt-inttrim').textContent=isOn('chk-inttrim')&&itAmt?fmtD(itAmt):'';P+=itAmt;var casAdd=parseFloat(dv('door-casings'))||0;var dAmt=isOn('chk-intdoors')?nv('door-count')*(nv('door-rate')+casAdd):0;n('amt-intdoors').textContent=isOn('chk-intdoors')&&dAmt?fmtD(dAmt):'';P+=dAmt;var crAmt=isOn('chk-crown')?nv('crown-lf')*nv('crown-rate'):0;n('amt-crown').textContent=isOn('chk-crown')&&crAmt?fmtD(crAmt):'';P+=crAmt;var wsAmt=isOn('chk-wainscot')?nv('wainscot-lf')*nv('wainscot-rate'):0;n('amt-wainscot').textContent=isOn('chk-wainscot')&&wsAmt?fmtD(wsAmt):'';P+=wsAmt;var boxM=parseFloat(dv('cab-boxes'))||0;var cabAmt=isOn('chk-cabinets')?nv('cab-doors')*nv('cab-rate')*(1+boxM):0;n('amt-cabinets').textContent=isOn('chk-cabinets')&&cabAmt?fmtD(cabAmt):'';P+=cabAmt;n('sub-wash').textContent=W>0?fmtD(W):'';n('sub-paint').textContent=P>0?fmtD(P):'';n('tot-wash').textContent=fmtD(W);n('tot-paint').textContent=fmtD(P);n('tot-grand').textContent=fmtD(W+P)}
+function openPrint(){var name=n('pv-name').textContent||'Client';var dateVal=n('cDate').value,dateStr='';if(dateVal){var d=new Date(dateVal+'T00:00:00');dateStr=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}n('pv-name').textContent=name;n('pv-addr').textContent=n('cAddr').value;n('pv-date').textContent=dateStr;var wS=[{chk:'chk-house',label:'House Softwash',amt:'amt-house'},{chk:'chk-roof',label:'Roof Softwash',amt:'amt-roof'},{chk:'chk-concrete',label:'Concrete / Hardscape',amt:'amt-concrete'},{chk:'chk-gutters',label:'Gutter Cleaning (Scoop and Flush)',amt:'amt-gutters'},{chk:'chk-windows',label:'Window Cleaning',amt:'amt-windows'},{chk:'chk-skylights',label:'Skylight Cleaning',amt:'amt-skylights'},{chk:'chk-solar',label:'Solar Panel Cleaning',amt:'amt-solar'},{chk:'chk-enclosure',label:'Screen Enclosure Softwash',amt:'amt-enclosure'}];var pS=[{chk:'chk-extpaint',label:'Exterior Repaint',amt:'amt-extpaint'},{chk:'chk-trim',label:'Soffits / Fascia / Trim',amt:'amt-trim'},{chk:'chk-intwalls',label:'Interior Walls',amt:'amt-intwalls'},{chk:'chk-ceilings',label:'Ceilings',amt:'amt-ceilings'},{chk:'chk-inttrim',label:'Interior Trim and Baseboards',amt:'amt-inttrim'},{chk:'chk-intdoors',label:'Interior Doors',amt:'amt-intdoors'},{chk:'chk-crown',label:'Crown Molding',amt:'amt-crown'},{chk:'chk-wainscot',label:'Chair Rail and Wainscoting',amt:'amt-wainscot'},{chk:'chk-cabinets',label:'Cabinet Painting',amt:'amt-cabinets'}];var html='',grand=0;var wL=wS.filter(function(s){return isOn(s.chk)&&n(s.amt).textContent});if(wL.length){html+='<div class="pv-sec">Washing Services</div>';wL.forEach(function(s){var v=n(s.amt).textContent;grand+=parseInt(v.replace(/[$,]/g,''))||0;html+='<div class="pv-line"><span>'+s.label+'</span><span>'+v+'</span></div>'})}var pL=pS.filter(function(s){return isOn(s.chk)&&n(s.amt).textContent});if(pL.length){html+='<div class="pv-sec">Painting Services</div>';pL.forEach(function(s){var v=n(s.amt).textContent;grand+=parseInt(v.replace(/[$,]/g,''))||0;html+='<div class="pv-line"><span>'+s.label+'</span><span>'+v+'</span></div>'})}n('pv-lines').innerHTML=html||'<div style="color:#6b7280;font-size:13px;padding:8px 0">No services selected.</div>';n('pv-total').textContent=fmtD(grand);n('pv-notes').textContent=n('notes').value?'Notes: '+n('notes').value:'';var pv=n('preview');pv.className='show';pv.scrollIntoView({behavior:'smooth'});var printHTML='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Ashore Quote</title><style>body{font-family:Arial,sans-serif;max-width:680px;margin:40px auto;padding:0 24px;color:#1a1a1a}h1{font-size:22px;letter-spacing:2px;color:#0d1b2a;margin:0}p.sub{font-size:11px;color:#6b7280;margin:2px 0 0}.hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #0d1b2a}.client-name{font-size:16px;font-weight:700}.client-addr{font-size:12px;color:#6b7280}.sec{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2e86c1;padding:10px 0 3px}.line{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;border-bottom:1px solid #f0ece4}.total-row{display:flex;justify-content:space-between;padding:12px 0 4px;font-weight:700;font-size:16px;border-top:2px solid #0d1b2a;margin-top:6px}.notes{margin-top:14px;padding-top:10px;border-top:1px solid #e2ddd5;font-size:11px;color:#6b7280}.footer{margin-top:40px;font-size:10px;color:#9ca3af;text-align:center;border-top:1px solid #e2ddd5;padding-top:12px}@media print{@page{margin:20mm}body{margin:0}}</style></head><body><div class="hd"><div><h1>ASHORE EXTERIOR CLEANING</h1><p class="sub">St. Augustine, FL &#8226; Licensed &amp; Insured</p></div><div style="text-align:right;font-size:12px;color:#6b7280">'+n('pv-date').textContent+'</div></div><div style="margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #e2ddd5"><div class="client-name">'+name+'</div><div class="client-addr">'+n('cAddr').value+'</div></div>'+html+'<div class="total-row"><span>Total</span><span>'+fmtD(grand)+'</span></div>'+(n('notes').value?'<div class="notes">Notes: '+n('notes').value+'</div>':'')+'<div class="footer">Ashore Exterior Cleaning &#8226; St. Augustine, FL &#8226; 904-377-2746 &#8226; ashorexteriors.com</div><script>window.onload=function(){window.print()}</script></body></html>';var blob=new Blob([printHTML],{type:'text/html'});var url=URL.createObjectURL(blob);window.open(url,'_blank')}
+function showPreview(){var name=n('cName').value||'Client';var dateVal=n('cDate').value,dateStr='';if(dateVal){var d=new Date(dateVal+'T00:00:00');dateStr=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}n('pv-name').textContent=name;n('pv-addr').textContent=n('cAddr').value;n('pv-date').textContent=dateStr;openPrint()}
+function resetAll(){document.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false});['baseSqft','house-sqft','roof-sqft','concrete-sqft','seal-sqft','gutter-lf','win-count','sky-count','solar-count','ext-sqft','stucco-repair','trim-lf','int-sqft','ceil-sqft','inttrim-lf','door-count','crown-lf','wainscot-lf','cab-doors','cName','cAddr','notes'].forEach(function(id){n(id).value=''});n('cDate').valueAsDate=new Date();var defs2={'stories':['1','1 Story'],'wallType':['','Select...'],'house-mat':['','Same as above'],'roof-mat':['','Select...'],'concrete-mat':['','Select...'],'gutter-cond':['1.15','Moderate buildup'],'gutter-stories':['1.0','1 Story'],'win-level':['8','Exterior Only - $8/ea'],'sky-size':['1.0','Standard - up to 24x48'],'sky-access':['35','Easy - Low pitch ($35/ea)'],'sky-service':['1.0','Exterior Only'],'solar-size':['1.0','Standard - ~65x39 (most residential)'],'solar-access':['12','Easy - 1 story, low pitch ($12/panel)'],'solar-cond':['1.0','Light (routine)'],'encl-size':['','Select...'],'encl-cond':['1.0','Light algae / oxidation'],'ext-condition':['','Select...'],'trim-mat':['','Select...'],'int-mat':['','Select...'],'ceil-type':['','Select...'],'inttrim-mat':['','Select...'],'door-type':['','Select...'],'door-casings':['0','Not included'],'crown-type':['','Select...'],'wainscot-type':['','Select...'],'cab-finish':['','Select...'],'cab-boxes':['0','Not included']};Object.keys(defs2).forEach(function(k){ddVals[k]=defs2[k][0];if(n('ddb-'+k))n('ddb-'+k).textContent=defs2[k][1];if(n('ddl-'+k))n('ddl-'+k).querySelectorAll('.dd-opt').forEach(function(o){o.classList.remove('selected');if(o.getAttribute('data-val')===defs2[k][0])o.classList.add('selected')})});n('encl-custom-row').style.display='none';n('repair-row').style.display='none';['house','roof','concrete','intpaint'].forEach(function(s){cond[s]='mod';setCond(s,'mod')});['info-house','info-roof','info-concrete','info-intpaint','info-extcond','info-trim','info-ceilings','info-intdoors','info-crown','info-wainscot','info-cabfinish','info-inttrim'].forEach(function(id){if(n(id))n(id).className='mat-info'});['rn-house','rn-roof','rn-concrete','rn-intpaint','rn-sky','rn-solar','rn-gutters'].forEach(function(id){if(n(id))n(id).textContent=''});var defs={'house-rate':'0.30','roof-rate':'0.45','concrete-rate':'0.25','seal-rate':'0.75','gutter-rate':'1.50','sky-count':'','solar-count':'','encl-flat':'275','ext-rate':'4.00','trim-rate':'3.00','int-rate':'3.00','ceil-rate':'1.75','inttrim-rate':'2.00','door-rate':'60','crown-rate':'3.00','wainscot-rate':'2.50','cab-rate':'95'};Object.keys(defs).forEach(function(k){if(n(k))n(k).value=defs[k]});n('preview').className='';calc()}
+n('cDate').valueAsDate=new Date();calc();
+</script>
+</body>
+</html><!DOCTYPE html><html><head><title>test</title></head><body><h1>Hello Ashore</h1></body></html><!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
